@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPI Fraud Detection System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand">UPI Fraud Detection System</div>
+    <div class="subtitle">Machine Learning-Based Fraud Detection Using SMOTE, PCA and XGBoost</div>
+  </nav>
+
+  <main class="dashboard">
+    <section class="card form-card">
+      <h2>Transaction Analysis</h2>
+      <form method="post">
+        <label>Transaction Step</label>
+        <input type="number" name="step" min="1" value="1" required />
+
+        <label>Transaction Type</label>
+        <select name="type">
+          <option value="CASH_IN">CASH_IN</option>
+          <option value="CASH_OUT">CASH_OUT</option>
+          <option value="DEBIT">DEBIT</option>
+          <option value="PAYMENT" selected>PAYMENT</option>
+          <option value="TRANSFER">TRANSFER</option>
+        </select>
+
+        <label>Transaction Amount</label>
+        <input type="number" step="0.01" name="amount" value="100.0" required />
+
+        <label>Sender Old Balance</label>
+        <input type="number" step="0.01" name="oldbalanceOrg" value="1000.0" required />
+
+        <label>Sender New Balance</label>
+        <input type="number" step="0.01" name="newbalanceOrig" value="900.0" required />
+
+        <label>Receiver Old Balance</label>
+        <input type="number" step="0.01" name="oldbalanceDest" value="500.0" required />
+
+        <label>Receiver New Balance</label>
+        <input type="number" step="0.01" name="newbalanceDest" value="600.0" required />
+
+        <button type="submit">Detect Fraud</button>
+      </form>
+    </section>
+
+    <section class="card result-card">
+      <h2>Prediction Result</h2>
+      {% if result %}
+        <div class="result-badge {{ 'fraud' if result.prediction == 'Fraudulent Transaction' else 'legit' }}">
+          {{ result.prediction }}
+        </div>
+        <div class="metric">
+          <span>Fraud Probability</span>
+          <strong>{{ '%.2f'|format(result.probability * 100) }}%</strong>
+        </div>
+        <div class="metric">
+          <span>Risk Score</span>
+          <strong>{{ result.risk_score }}%</strong>
+        </div>
+        <div class="metric">
+          <span>Recommendation</span>
+          <strong>{{ result.recommendation }}</strong>
+        </div>
+      {% else %}
+        <p class="placeholder">Submit a transaction to receive a fraud analysis.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

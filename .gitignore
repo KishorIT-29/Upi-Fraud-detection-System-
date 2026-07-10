@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data and models
+*.csv
+*.pkl
+*.joblib
+
+# OS files
+.DS_Store
